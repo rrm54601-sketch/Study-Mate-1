@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyMate - Focus & Learning Workspace</title>
+  <meta name="description" content="A premium, feature-packed interactive study workspace with Focus Timers, Audio Soundscapes, 3D Flashcards, Smart Notes, Sketchpad, and Analytics.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div id="app">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">⚡</div>
+        <div>
+          <div class="brand-text">StudyMate</div>
+          <span class="brand-badge">PRO v2.5</span>
+        </div>
+      </div>
+
+      <ul class="nav-menu">
+        <li class="nav-item active" data-tab="dashboard">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+          Dashboard
+        </li>
+        <li class="nav-item" data-tab="timer">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          Focus Timer
+        </li>
+        <li class="nav-item" data-tab="flashcards">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+          3D Flashcards
+        </li>
+        <li class="nav-item" data-tab="notes">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 012.828 0L20.586 7.586a2 2 0 010 2.828L11.828 19H8v-3.828l8.586-8.586z"></path></svg>
+          Smart Notes
+        </li>
+        <li class="nav-item" data-tab="sketchpad">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
+          Whiteboard
+        </li>
+        <li class="nav-item" data-tab="analytics">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+          Analytics & Badges
+        </li>
+      </ul>
+
+      <div class="sidebar-widget">
+        <div class="streak-card">
+          <div class="streak-icon">🔥</div>
+          <div class="streak-info">
+            <h4>Active Streak</h4>
+            <p id="sidebarStreakCount">3 Days Fire</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="header-title">
+          <h1 id="viewTitle">Study Workspace Overview</h1>
+          <p>Supercharge your learning with interactive focus tools</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-secondary" onclick="window.showToast('🚀 StudyMate workspace synchronized!', 'info')">
+            <svg style="width:16px;height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+            Sync Data
+          </button>
+        </div>
+      </header>
+
+      <!-- View Panels -->
+      <!-- 1. DASHBOARD VIEW -->
+      <div id="dashboard-view" class="view-panel active">
+        <div class="dashboard-grid">
+          <!-- Metric Cards -->
+          <div class="col-4">
+            <div class="glass-card metric-card">
+              <div class="metric-details">
+                <h3>Total Focus Time</h3>
+                <p id="dashTotalFocus">45 mins</p>
+              </div>
+              <div class="metric-icon-wrapper metric-icon-purple">⏱️</div>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="glass-card metric-card">
+              <div class="metric-details">
+                <h3>Current Streak</h3>
+                <p id="dashStreak">3 Days</p>
+              </div>
+              <div class="metric-icon-wrapper metric-icon-rose">🔥</div>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="glass-card metric-card">
+              <div class="metric-details">
+                <h3>Cards Mastered</h3>
+                <p id="dashCardsMastered">12</p>
+              </div>
+              <div class="metric-icon-wrapper metric-icon-cyan">⭐</div>
+            </div>
+          </div>
+
+          <!-- Quick Focus Launcher -->
+          <div class="col-8">
+            <div class="glass-card" style="display: flex; flex-direction: column; justify-content: space-between; min-height: 220px;">
+              <div>
+                <span class="card-tag">Quick Action</span>
+                <h2 style="margin-top: 0.5rem; font-size: 1.4rem;">Start a 25-Min Pomodoro Session</h2>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.25rem;">Boost retention and eliminate distractions with structured focus cycles.</p>
+              </div>
+              <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                <button class="btn btn-primary btn-large" onclick="document.querySelector('[data-tab=timer]').click()">Launch Focus Timer</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Daily Goals Widget -->
+          <div class="col-4">
+            <div class="glass-card">
+              <h3>Sessions Completed</h3>
+              <p style="font-size: 2.2rem; font-weight: 800; color: var(--accent-cyan); margin: 0.5rem 0;" id="dashCompletedSessions">4</p>
+              <p style="font-size: 0.8rem; color: var(--text-muted);">Goal: 6 sessions / day</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. TIMER VIEW -->
+      <div id="timer-view" class="view-panel">
+        <div class="timer-container">
+          <div class="timer-modes">
+            <button class="mode-btn active" data-mode="pomodoro">Pomodoro (25m)</button>
+            <button class="mode-btn" data-mode="shortBreak">Short Break (5m)</button>
+            <button class="mode-btn" data-mode="longBreak">Long Break (15m)</button>
+          </div>
+
+          <div class="timer-dial-wrapper">
+            <svg class="timer-svg" viewBox="0 0 280 280">
+              <defs>
+                <linearGradient id="timerGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#6366F1" />
+                  <stop offset="100%" stop-color="#06B6D4" />
+                </linearGradient>
+              </defs>
+              <circle class="timer-bg-circle" cx="140" cy="140" r="130" />
+              <circle id="timerProgressCircle" class="timer-progress-circle" cx="140" cy="140" r="130" />
+            </svg>
+            <div class="timer-display">
+              <span id="timerText" class="time-text">25:00</span>
+              <span class="timer-label">Deep Focus</span>
+            </div>
+          </div>
+
+          <div class="timer-controls">
+            <button id="startTimerBtn" class="btn btn-primary btn-large">Start Focus</button>
+            <button id="resetTimerBtn" class="btn btn-secondary">Reset</button>
+            <button id="focusModeBtn" class="btn btn-secondary">
+              <svg style="width:18px;height:18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-5h-4m4 0v4m0-4l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
+              Fullscreen Mode
+            </button>
+          </div>
+
+          <!-- Ambient Soundscape Drawer -->
+          <div class="glass-card soundscape-card">
+            <h3 style="font-size: 1.1rem; text-align: left;">🎵 Ambient Web Soundscapes (Native Audio Synth)</h3>
+            <div class="sound-grid">
+              <div class="sound-tile" data-sound="rain">
+                <span class="sound-icon">🌧️</span>
+                <span class="sound-name">Soft Rain</span>
+              </div>
+              <div class="sound-tile" data-sound="binaural">
+                <span class="sound-icon">🧠</span>
+                <span class="sound-name">Theta Waves</span>
+              </div>
+              <div class="sound-tile" data-sound="waves">
+                <span class="sound-icon">🌊</span>
+                <span class="sound-name">Ocean Surge</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. FLASHCARDS VIEW -->
+      <div id="flashcards-view" class="view-panel">
+        <div class="flashcards-header">
+          <div id="deckSelectorPills" class="deck-selector"></div>
+          <div style="display: flex; gap: 0.75rem;">
+            <button id="startQuizBtn" class="btn btn-secondary">🎯 Test Quiz Mode</button>
+            <button id="openAddCardModalBtn" class="btn btn-primary">+ Add New Card</button>
+          </div>
+        </div>
+
+        <div id="flashcardStage" class="flashcard-stage">
+          <div id="flashcard3D" class="flashcard-3d">
+            <!-- Front Face -->
+            <div class="card-face">
+              <span id="cardCategoryTag" class="card-tag">Algorithms</span>
+              <p id="cardFrontText" class="card-body-text">Loading deck question...</p>
+              <span class="card-hint">💡 Click card to flip answer</span>
+            </div>
+            <!-- Back Face -->
+            <div class="card-face card-face-back">
+              <span class="card-tag" style="background: rgba(6,182,212,0.15); color: var(--accent-cyan);">Answer</span>
+              <p id="cardBackText" class="card-body-text">Loading deck answer...</p>
+              <span class="card-hint">💡 Click card to flip back</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flashcard-controls">
+          <button id="prevCardBtn" class="btn btn-icon">◀</button>
+          <span id="cardProgressText" style="font-size: 0.9rem; color: var(--text-muted); font-weight: 600;">Card 1 of 4</span>
+          <button id="nextCardBtn" class="btn btn-icon">▶</button>
+          <button id="masterCardBtn" class="btn btn-secondary">☆ Mark Mastered</button>
+        </div>
+      </div>
+
+      <!-- 4. NOTES VIEW -->
+      <div id="notes-view" class="view-panel">
+        <div class="notes-layout">
+          <!-- Notes List Sidebar -->
+          <div class="notes-sidebar">
+            <button id="newNoteBtn" class="btn btn-primary" style="width: 100%;">+ Create Note</button>
+            <div class="search-input-wrapper">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+              <input id="searchNotesInput" type="text" placeholder="Search notes...">
+            </div>
+            <div id="notesListContainer" class="notes-list"></div>
+          </div>
+
+          <!-- Note Editor Container -->
+          <div class="note-editor-container">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <input id="editorNoteTitle" class="editor-title-input" type="text" placeholder="Note Title...">
+              <div style="display: flex; gap: 0.5rem;">
+                <button id="exportNoteBtn" class="btn btn-secondary">📥 Export</button>
+                <button id="deleteNoteBtn" class="btn btn-secondary" style="color: var(--accent-rose);">🗑️</button>
+              </div>
+            </div>
+            <textarea id="editorNoteBody" class="editor-textarea" placeholder="Start typing study notes in Markdown format..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. SKETCHPAD WHITEBOARD VIEW -->
+      <div id="sketchpad-view" class="view-panel">
+        <div class="sketch-toolbar">
+          <div class="tool-group">
+            <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted);">Palette:</span>
+            <div class="color-picker-dot active" data-color="#6366f1" style="background: #6366f1;"></div>
+            <div class="color-picker-dot" data-color="#06b6d4" style="background: #06b6d4;"></div>
+            <div class="color-picker-dot" data-color="#f43f5e" style="background: #f43f5e;"></div>
+            <div class="color-picker-dot" data-color="#f59e0b" style="background: #f59e0b;"></div>
+            <div class="color-picker-dot" data-color="#10b981" style="background: #10b981;"></div>
+            <div class="color-picker-dot" data-color="#ffffff" style="background: #ffffff;"></div>
+          </div>
+
+          <div class="tool-group">
+            <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted);">Stroke:</span>
+            <input id="brushSizeSlider" type="range" min="2" max="24" value="4" style="accent-color: var(--accent-primary);">
+            <span id="brushSizeDisplay" style="font-size: 0.85rem; color: var(--text-main); font-weight: 600;">4px</span>
+          </div>
+
+          <div class="tool-group">
+            <button id="eraserBtn" class="btn btn-secondary">🧹 Eraser</button>
+            <button id="clearCanvasBtn" class="btn btn-secondary">Clear</button>
+            <button id="downloadCanvasBtn" class="btn btn-primary">💾 Save PNG</button>
+          </div>
+        </div>
+
+        <div class="canvas-container">
+          <canvas id="sketchCanvas"></canvas>
+        </div>
+      </div>
+
+      <!-- 6. ANALYTICS VIEW -->
+      <div id="analytics-view" class="view-panel">
+        <div class="dashboard-grid">
+          <div class="col-8">
+            <div class="glass-card">
+              <h3>📅 Weekly Focus Breakdown (Minutes)</h3>
+              <div id="weeklyChartContainer" class="chart-wrapper"></div>
+            </div>
+          </div>
+
+          <div class="col-4">
+            <div class="glass-card">
+              <h3>🎯 Subject Distribution</h3>
+              <div id="subjectChartContainer" class="chart-wrapper"></div>
+            </div>
+          </div>
+
+          <div class="col-12">
+            <div class="glass-card">
+              <h3 style="margin-bottom: 1rem;">🏆 Unlockable Achievement Badges</h3>
+              <div id="achievementsGrid" class="badge-grid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add Card Modal -->
+  <div id="addCardModal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>+ Add Flashcard</h3>
+        <button id="closeCardModalBtn" class="btn btn-icon">✕</button>
+      </div>
+      <div class="form-group">
+        <label for="newCardFront">Question / Front Text</label>
+        <textarea id="newCardFront" class="form-control" rows="3" placeholder="Enter flashcard question..."></textarea>
+      </div>
+      <div class="form-group">
+        <label for="newCardBack">Answer / Back Text</label>
+        <textarea id="newCardBack" class="form-control" rows="3" placeholder="Enter detailed answer..."></textarea>
+      </div>
+      <div class="form-group">
+        <label for="newCardCategory">Category Tag</label>
+        <input id="newCardCategory" type="text" class="form-control" placeholder="e.g. History, Math, CS">
+      </div>
+      <button id="saveCardBtn" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Save Card</button>
+    </div>
+  </div>
+
+  <!-- Fullscreen Focus Mode Overlay -->
+  <div id="fullscreenFocusOverlay" class="focus-fullscreen-overlay">
+    <canvas id="focusCanvas"></canvas>
+    <div style="z-index: 10; text-align: center;">
+      <h2 style="font-size: 1.5rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 3px; margin-bottom: 1rem;">Zen Focus Mode</h2>
+      <div id="timerTextFullscreen" style="font-size: 7rem; font-weight: 800; font-family: var(--font-code); color: white; text-shadow: 0 0 40px rgba(99, 102, 241, 0.6);">25:00</div>
+      <button id="exitFocusBtn" class="btn btn-secondary" style="margin-top: 2.5rem; padding: 0.8rem 2rem;">Exit Fullscreen</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer"></div>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+  <script src="js/timer.js"></script>
+  <script src="js/flashcards.js"></script>
+  <script src="js/notes.js"></script>
+  <script src="js/sketchpad.js"></script>
+  <script src="js/analytics.js"></script>
+</body>
+</html>
